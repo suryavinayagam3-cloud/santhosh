@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortuner Legender 4x4 • Access Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Cinzel"', 'serif'],
+                        editorial: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#060608',
+                        titanium: '#121318',
+                        champagne: '#D4AF37',
+                        amberDrl: '#FF9E2C',
+                        roseGold: '#E8B4B8',
+                        goldLight: '#F6E299',
+                        goldDark: '#8B6514',
+                        crimsonTail: '#C81D25',
+                        ivory: '#F5F2EB',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060608;
+            color: #F5F2EB;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF3C4 0%, #D4AF37 45%, #A67C1E 80%, #F6E299 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-panel {
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .gold-panel:hover {
+            border-color: rgba(212, 175, 55, 0.62);
+        }
+
+        .rose-panel {
+            border: 1px solid rgba(232, 180, 184, 0.32);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(232, 180, 184, 0.16);
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .rose-panel:hover {
+            border-color: rgba(232, 180, 184, 0.7);
+        }
+    </style>
+</head>
+
+<body class="bg-obsidian text-ivory antialiased selection:bg-champagne selection:text-obsidian min-h-screen relative flex flex-col">
+
+    <!-- Floating Gold Ember Particle Canvas -->
+    <canvas id="ember-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+    <!-- Full-Bleed Automotive Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=2200&q=90"
+            onerror="this.src='https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=2200&q=90'"
+            alt="Fortuner Legender Night Edition" class="w-full h-full object-cover opacity-35 scale-105">
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian/90 via-obsidian/75 to-obsidian"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-20 flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-12">
+
+        <!-- Brand Crest & Heading -->
+        <div class="text-center max-w-xl mx-auto mb-8">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-champagne/10 border border-champagne/35 text-champagne text-[11px] font-mono font-bold tracking-[0.25em] uppercase mb-4">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>FORTUNER LEGENDER 4X4 • PRIVATE GATEWAY</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-wide text-champagne">
+                ENTER SECRET CODE
+            </h1>
+            <p class="text-ivory/75 text-sm sm:text-base mt-3">
+                Your secret code automatically unlocks either the Friends Birthday Wish Wall or the Full Birthday Edition.
+            </p>
+        </div>
+
+        <!-- Single Secret-Code Login Card -->
+        <section class="w-full max-w-md rounded-3xl bg-obsidian/80 backdrop-blur-xl gold-panel p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-champagne/25 to-titanium border border-champagne/50 flex items-center justify-center text-champagne text-lg">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-champagne/15 border border-champagne/35 text-[10px] font-mono font-bold tracking-widest text-champagne uppercase">
+                    ACCESS IGNITION
+                </span>
+            </div>
+
+            <form id="secret-login-form" onsubmit="handleSecretLogin(event)" class="space-y-4">
+                <div>
+                    <label for="secret-code" class="block text-[11px] font-mono uppercase tracking-[0.2em] text-champagne mb-2">
+                        Secret Access Code
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="secret-code" required autocomplete="off" autofocus
+                            placeholder="Enter your secret code..."
+                            class="w-full px-4 py-3.5 pr-11 rounded-xl bg-titanium/95 border border-white/15 focus:border-champagne outline-none text-sm font-mono text-ivory placeholder:text-ivory/35">
+                        <button type="button" onclick="toggleCodeVisibility('secret-code', this)"
+                            aria-label="Toggle secret code visibility"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-ivory/50 hover:text-champagne transition-colors cursor-pointer">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="login-error" class="hidden p-3 rounded-xl bg-crimsonTail/20 border border-crimsonTail/45 text-xs text-rose-200 font-mono"></div>
+
+                <button type="submit" id="login-btn"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-champagne to-goldDark text-obsidian font-bold text-xs uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all shadow-lg cursor-pointer">
+                    <i class="fa-solid fa-unlock-keyhole mr-2"></i>Unlock Access
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-pill"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-obsidian/95 border border-champagne/65 text-champagne text-xs font-mono font-bold tracking-wider uppercase shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+        Unlocked
+    </div>
+
+    <script>
+        const API_BASE = (
+            window.location.protocol === 'file:' ||
+            ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port !== '3000')
+        ) ? 'http://localhost:3000' : '';
+
+        function toggleCodeVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (!input || !icon) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function showToast(text) {
+            const pill = document.getElementById('toast-pill');
+            pill.textContent = text;
+            pill.classList.remove('opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => pill.classList.add('opacity-0'), 2600);
+        }
+
+        async function handleSecretLogin(event) {
+            event.preventDefault();
+            const input = document.getElementById('secret-code');
+            const errBox = document.getElementById('login-error');
+            const submitBtn = document.getElementById('login-btn');
+
+            const code = input.value.trim();
+            errBox.classList.add('hidden');
+            errBox.textContent = '';
+            if (!code) return;
+
+            submitBtn.disabled = true;
+
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ code })
+                });
+
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || 'Invalid secret code');
+                }
+
+                if (data.token) {
+                    sessionStorage.setItem('convoy_auth_token', data.token);
+                    sessionStorage.setItem('convoy_auth_role', data.role);
+                }
+
+                showToast(data.role === 'full' ? 'VIP Ignition Unlocked!' : 'Welcome to the Convoy Pit-Stop!');
+
+                setTimeout(() => {
+                    window.location.href = data.role === 'full' ? 'index.html' : 'wishes.html';
+                }, 350);
+            } catch (err) {
+                errBox.textContent = err.message || 'Unable to verify secret code.';
+                errBox.classList.remove('hidden');
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Floating Gold Embers
+        (function initEmbers() {
+            const canvas = document.getElementById('ember-canvas');
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            for (let i = 0; i < 28; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 2 + 0.8,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -(Math.random() * 0.55 + 0.2),
+                    alpha: Math.random() * 0.6 + 0.2
+                });
+            }
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) {
+                        p.y = canvas.height + 10;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(loop);
+            }
+            loop();
+        })();
+    </script>
+</body>
+
+</html>
